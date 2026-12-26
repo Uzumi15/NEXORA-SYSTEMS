@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block main %}
+{% if hero %}<section class="hero"><div>
+<div class="eyebrow"><i></i> ИТ-решения для компаний</div>
+<h1>{{ hero.start }} <em>{{ hero.end }}</em></h1><p>{{ hero.body }}</p>
+<div class="row"><a class="btn" href="/catalog/">Открыть каталог <b>→</b></a><a class="btn ghost" href="/request/">Обсудить проект</a></div>
+</div><figure><img src="/static/stack.svg" alt="Модульная серверная платформа NX"><figcaption>FIG. 01 &nbsp; / &nbsp; NX CORE</figcaption></figure></section>
+<div class="heading"><h2>Избранные решения</h2><a href="/catalog/">Весь каталог <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+{% elif page == 'catalog' %}<h1>Каталог</h1>
+<form class="filter row"><input aria-label="Поиск" type="search" name="q" value="{{ request.GET.q }}" placeholder="Поиск по каталогу">
+<select aria-label="Категория" name="category"><option value="">Все категории</option>{% for c in categories %}<option value="{{ c.id }}" {% if request.GET.category == c.id|stringformat:'s' %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select>
+<select aria-label="Тип" name="kind"><option value="">Все типы</option><option {% if request.GET.kind == 'Товар' %}selected{% endif %}>Товар</option><option {% if request.GET.kind == 'Услуга' %}selected{% endif %}>Услуга</option></select><button>Найти</button><a href="/catalog/">Сбросить</a></form>
+{% elif item %}<a href="/catalog/">← Каталог</a><section class="split"><div>{% include 'picture.html' with x=item %}</div><div><div class="eyebrow">{{ item.section }} / {{ item.kind }}</div><h1>{{ item.name }}</h1><p>{{ item.description|linebreaksbr }}</p><article>{{ item.specs|linebreaksbr }}</article><a class="btn" href="/request/?product={{ item.id }}">Оставить заявку <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div></section>
+{% else %}<section class="split"><div><div class="eyebrow">NEXORA / SYSTEMS</div><h1>{{ info.title }}</h1><p>{{ info.body|linebreaksbr }}</p><a class="btn" href="/request/">Связаться с нами <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div><img class="art" src="/static/stack.svg" alt=""></section>{% endif %}
+{% if hero or page == 'catalog' %}<div class="grid">{% for x in items %}<a class="card" href="/catalog/{{ x.id }}/"><div class="row"><small>{{ x.section }} / {{ x.kind }}</small><b><svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></b></div>{% include 'picture.html' %}<h3>{{ x.name }}</h3><p>{{ x.description|truncatechars:105 }}</p></a>{% empty %}<p>Нет доступных решений. <a href="/request/">Опишите свою задачу →</a></p>{% endfor %}</div>{% endif %}
+{% if hero or page == 'about' %}<h2>Направления работы</h2>{% for c in categories %}<a class="line" href="/catalog/?category={{ c.id }}"><small>0{{ forloop.counter }}</small><h3>{{ c.name }}</h3><span>{{ c.description }}</span><b><svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></b></a>{% endfor %}{% endif %}
+{% if hero %}<section class="box end"><h2>{{ steps.title }}</h2><p>{{ steps.body|linebreaksbr }}</p><div class="row"><a class="btn" href="/request/">Оставить заявку <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a><a href="/contacts/">Контакты →</a></div></section>{% endif %}
+{% endblock %}

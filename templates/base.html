@@ -1,0 +1,13 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% firstof title item.name info.title "ИТ-инфраструктура" %} · NEXORA SYSTEMS</title>
+<link rel="stylesheet" href="/static/style.css"><link rel="icon" href="/static/mark.svg"><script defer src="/static/ui.js"></script></head>
+<body><header><div class="wrap bar">
+<a class="brand" href="/"><img src="/static/mark.svg" width="38" alt=""><span>NEXORA<small>SYSTEMS</small></span></a>
+{% if section %}<a href="/">На сайт <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a><span class="user">{{ user.username }}</span>
+<form method="post" action="/logout/">{% csrf_token %}<button class="ghost">Выйти</button></form>
+{% else %}<nav><a {% if page == 'home' %}class="on"{% endif %} href="/">Главная</a><a {% if page == 'catalog' or item %}class="on"{% endif %} href="/catalog/">Каталог</a><a {% if page == 'about' %}class="on"{% endif %} href="/about/">О компании</a><a {% if page == 'contacts' %}class="on"{% endif %} href="/contacts/">Контакты</a></nav>
+<a href="/request/" class="btn mini">Оставить заявку <b><svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></b></a>{% endif %}</div></header>
+<main class="wrap">{% for m in messages %}<p role="alert" class="box {{ m.tags }}">{{ m }}</p>{% endfor %}
+{% block main %}{% endblock %}</main>
+<footer><div class="wrap bar"><span>© NEXORA SYSTEMS</span><a href="/privacy/">Обработка данных</a><a href="/desk/">Кабинет сотрудников <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div></footer></body></html>

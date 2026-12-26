@@ -1,0 +1,1 @@
+<img class="product" alt="{{ x.name }}" src="{% if x.image %}/media/{{ x.image }}{% elif x.kind == 'Услуга' %}/static/cloud.svg{% elif x.category == 2 %}/static/link.svg{% else %}/static/server.svg{% endif %}">

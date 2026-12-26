@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block main %}<section class="narrow"><div class="eyebrow">NEXORA / SYSTEMS</div><h1>Вход в панель</h1>
+{% if blocked %}<p>Слишком много попыток. Повторите через 15 минут.</p>{% endif %}
+<form method="post" class="box">{% csrf_token %}<label>Логин<input name="username" autocomplete="username" required></label><label>Пароль<input name="password" type="password" autocomplete="current-password" required></label><label>Одноразовый код (обязателен для администратора)<input name="otp" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}"></label><small>После настройки дождитесь следующего кода.</small><button>Войти →</button></form></section>{% endblock %}

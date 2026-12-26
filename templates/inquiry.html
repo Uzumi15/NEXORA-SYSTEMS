@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block main %}<section class="narrow">
+{% if sent %}<h1>Заявка принята</h1><p>Заявка поступила в очередь. Регистрация не требуется.</p><a href="/catalog/">В каталог →</a>
+{% else %}<h1>Обсудим проект</h1><p>Оставьте контакты для обратной связи. В демоверсии используйте вымышленные данные.</p>
+<form method="post" class="box">{% csrf_token %}{{ form.as_div }}<a href="/privacy/" target="_blank">Правила обработки данных <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a><br><br><button>Отправить заявку →</button></form>{% endif %}</section>{% endblock %}

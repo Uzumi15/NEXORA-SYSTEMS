@@ -1,0 +1,4 @@
+Django>=6.1.2,<6.2
+cryptography>=43,<52
+Pillow>=11,<14
+reportlab>=4.3,<5

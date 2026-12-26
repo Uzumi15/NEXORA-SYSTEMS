@@ -1,0 +1,14 @@
+{% if client %}
+<div class="box"><h3>{{ client.name }}</h3>{{ client.phone }} · {{ client.email }}
+{% if admin %}{% if not archived %}<details><summary>Изменить контакты</summary><form method="post">{% csrf_token %}
+<label>Имя<input name="name" required value="{{ client.name }}"></label>
+<label>Почта<input name="email" type="email" required value="{{ client.email }}"></label>
+<label>Телефон<input name="phone" required value="{{ client.phone }}"></label>
+<button name="action" value="edit" data-confirm="Изменить контакты во всех заявках клиента?">Сохранить</button></form></details>
+{% include 'versions.html' %}{% endif %}
+<form method="post">{% csrf_token %}<button class="ghost" name="action" value="archive" data-confirm="Изменить архивный статус клиента?">{{ archived|yesno:"Вернуть из архива,В архив" }}</button></form>{% endif %}</div>
+<h3>Заявки клиента</h3>{% for t in tickets %}<a class="line" href="/desk/orders/{{ t.id }}/">#{{ t.id }} · {{ t.status }} {% if t.archived %}· архив{% endif %} <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a>{% endfor %}
+{% else %}
+<form method="post" class="filter row">{% csrf_token %}<input type="email" name="email" value="{{ query }}" placeholder="Точный email"><button>Найти</button><a href="/desk/clients/">Все</a>{% if admin %}<a href="?archive=1">Архив</a>{% endif %}</form>
+{% for c in clients %}<a class="line" href="{{ c.id }}/"><small>#{{ c.id }}</small><strong>{{ c.name }}</strong><span>{{ c.created }}</span> <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a>{% empty %}<p>Нет доступных клиентов.</p>{% endfor %}
+{% endif %}

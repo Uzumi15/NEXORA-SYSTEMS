@@ -1,0 +1,5 @@
+<form method="post">{% csrf_token %}{% if person %}<input type="hidden" name="person" value="{{ person.pk }}"><label><input type="checkbox" name="active" {% if person.is_active %}checked{% endif %}> Активен</label>
+<label>Кому передать открытые заявки при отключении<select name="replacement"><option value="">Без передачи</option>{% for m in managers %}{% if m != person %}<option value="{{ m.pk }}">{{ m.username }}</option>{% endif %}{% endfor %}</select></label>
+{% else %}<label>Логин<input required name="username"></label>{% endif %}
+<label>Роль<select name="role">{% for k,v in roles.items %}<option value="{{ k }}" {% if k == group.name or not person and k == 'manager' %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+<label>Новый пароль {% if person %}(оставьте пустым, чтобы сохранить текущий){% endif %}<input type="password" autocomplete="new-password" name="password" {% if not person %}required{% endif %}></label><button data-confirm="Сохранить права сотрудника?">Сохранить</button></form>

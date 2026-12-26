@@ -1,0 +1,27 @@
+{% extends 'base.html' %}{% block main %}
+<div class="workspace"><aside>{% for key,label in nav.items %}<a class="{% if key == section %}on{% endif %}" href="/desk/{{ key }}/">{{ label }}</a>{% endfor %}</aside>
+<div class="work"><div class="eyebrow">Рабочая панель / {{ request.role }}</div>
+<h1><a href="/desk/{{ section }}/">{{ title }}</a>{% if pk %} #{{ pk }}{% endif %}</h1>
+{% if prefs %}<form method="post" class="box">{% csrf_token %}<label>Срок для новых и повторно открытых заявок в часах<input type="number" name="hours" value="{{ prefs.hours }}" min="2" max="720" required></label><label>За сколько часов предупреждать<input type="number" name="warn" min="1" value="{{ prefs.warn }}" required></label><button data-confirm="Изменить сроки?">Сохранить</button></form>{% elif form %}<form class="box" method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_div }}{% if obj.image %}<small>Файл {{ obj.image }}</small>{% endif %}<div class="row"><button>Сохранить</button><a href="/desk/{{ section }}/">Отмена</a></div></form>
+{% include 'versions.html' %}
+{% if pk and section != 'pages' and not obj.active %}<form method="post" class="box">{% csrf_token %}<input required name="reason" placeholder="Основание для удаления"><button data-confirm="Запросить физическое удаление?" name="action" value="delete">Запросить удаление</button></form>{% endif %}
+{% elif section == 'clients' %}{% include 'clients.html' %}{% elif o %}{% include 'ticket.html' %}
+{% elif section == 'orders' %}
+<form class="filter row"><select name="status"><option value="">Все статусы</option>{% for k,v in states.items %}<option value="{{ k }}" {% if request.GET.status == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+<select name="deadline"><option value="">Все сроки</option><option {% if request.GET.deadline == 'Скоро' %}selected{% endif %}>Скоро</option><option {% if request.GET.deadline == 'Просрочена' %}selected{% endif %}>Просрочена</option></select>
+{% if admin %}<label><input type="checkbox" name="archive" {% if request.GET.archive %}checked{% endif %}> Архив</label>{% endif %}<button>Найти</button><a href="/desk/orders/">Сбросить</a></form>
+{% for x in items %}<a class="line" href="{{ x.id }}/"><small>#{{ x.id }}</small><strong>{{ x.name }}</strong><span>{{ x.state }} · {{ x.username|default:"Без менеджера" }}<br>До {{ x.time }}</span><em>{{ x.label }} {% if x.conflict %}Проверка данных{% endif %}</em><svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a>{% empty %}<p>Нет доступных заявок.</p>{% endfor %}
+{% elif section == 'staff' %}
+<p>Администратору после создания нужен ключ TOTP. Выпустите его командой <code>.venv/bin/python manage.py mfa</code>.</p>
+<details open><summary>Новый сотрудник</summary>{% include 'staff.html' %}</details>
+{% for person,group in people %}<details><summary>#{{ person.pk }} · {{ person.username }} / {{ group.name }} {% if not person.is_active %}· отключён{% endif %}</summary>{% include 'staff.html' %}</details>{% endfor %}
+{% elif section == 'alerts' or section == 'audit' or section == 'requests' %}
+{% if section == 'alerts' %}<form method="post">{% csrf_token %}<button>Прочитать все</button></form>{% endif %}
+{% for a in entries %}<article><small>{{ a.time }} {% if a.actor %}· сотрудник №{{ a.actor }}{% endif %}</small>
+{% if a.ticket %}<a href="/desk/orders/{{ a.ticket }}/">{% if not a.seen %}● {% endif %}{{ a.event }} · #{{ a.ticket }} →</a>
+{% else %}{{ a.event }} {{ a.entity }} {{ a.ref|default:"" }} {{ a.why }} {{ a.decision|default:"" }}
+{% if section == 'requests' and not a.decision and user.pk != a.actor %}<form method="post" class="row">{% csrf_token %}<input type="hidden" name="ref" value="{{ a.id }}"><button name="decision" value="reject">Отклонить</button><button name="decision" value="confirm" data-confirm="Удалить безвозвратно?">Удалить</button></form>{% endif %}{% endif %}</article>{% empty %}<p>Записей пока нет.</p>{% endfor %}
+{% else %}
+{% if section != 'pages' %}<a class="btn" href="?new=1">+ Добавить</a>{% endif %}
+{% for x in items %}<a class="line" href="{{ x.id }}/"><small>#{{ x.id }}</small><strong>{{ x.name }}{{ x.title }}</strong><span>{% if section != 'pages' %}{{ x.active|yesno:"Опубликовано,Скрыто" }}{% endif %}</span><svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a>{% empty %}<p>Пока пусто.</p>{% endfor %}
+{% endif %}</div></div>{% endblock %}

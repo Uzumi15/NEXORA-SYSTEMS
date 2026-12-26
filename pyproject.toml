@@ -1,0 +1,16 @@
+[project]
+name = "nexora-systems"
+version = "2.1.0"
+description = "Локальный сайт, каталог, CMS и CRM на Django"
+readme = "README.md"
+license = "GPL-3.0-only"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "Django>=6.1.2,<6.2",
+    "cryptography>=43,<52",
+    "Pillow>=11,<14",
+    "reportlab>=4.3,<5",
+]
+
+[tool.uv]
+package = false
